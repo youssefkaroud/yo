@@ -261,3 +261,16 @@ export function renderDeskAndEquipment(env, energy, state) {
     </g>
   `;
 }
+function renderMiniMonitorGrid() {
+  const colors = ['#0f172a', '#064e3b', '#059669', '#10b981', '#34d399'];
+  const rects = new Array();
+  for (let row = 0; row < 5; row++) {
+    for (let col = 0; col < 7; col++) {
+      const idx = (row * 7 + col * 3) % colors.length;
+      const x = 475 + col * 11;
+      const y = 256 + row * 11;
+      rects.push(el('rect', { x: x, y: y, width: 8, height: 8, rx: '1.5', fill: colors[idx] }));
+    }
+  }
+  return el('g', { id: 'mini-contrib-grid' }, rects.join(''));
+}
