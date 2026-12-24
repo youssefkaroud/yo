@@ -1,0 +1,9 @@
+{
+  "name": "living-pixel-studio-engine",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Procedural SVG pixel-art diorama synced to live weather, solar cycles, and GitHub activity.",
+  "scripts": {
+    "render": "node engine/main.mjs"
+  }
+}
