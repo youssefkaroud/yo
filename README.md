@@ -4,16 +4,16 @@
 
   <br/>
 
-  <a href="https://github.com!">
+  <a href="https://github.com">
     <img src="https://shields.io" alt="Toggle Lamp" />
   </a>
-  <a href="https://github.com!">
+  <a href="https://github.com">
     <img src="https://shields.io" alt="Pet Cat" />
   </a>
-  <a href="https://github.com!">
+  <a href="https://github.com">
     <img src="https://shields.io" alt="Switch Radio" />
   </a>
-  <a href="https://github.com!">
+  <a href="https://github.com">
     <img src="https://shields.io" alt="Pin Sticky Note" />
   </a>
 
