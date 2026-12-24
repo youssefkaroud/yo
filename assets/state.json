@@ -1,8 +1,8 @@
 {
   "lampOn": true,
-  "radioIndex": 0,
+  "radioIndex": 1,
   "catPets": 13,
-  "lastInteraction": "PET_CAT",
+  "lastInteraction": "SWITCH_RADIO",
   "lastVisitor": "youssefkaroud",
   "notes": [
     {
