@@ -1,9 +1,9 @@
 {
   "lampOn": true,
   "radioIndex": 0,
-  "catPets": 12,
-  "lastInteraction": "SYSTEM_INIT",
-  "lastVisitor": "YOUR_USERNAME",
+  "catPets": 13,
+  "lastInteraction": "PET_CAT",
+  "lastVisitor": "youssefkaroud",
   "notes": [
     {
       "author": "system",
