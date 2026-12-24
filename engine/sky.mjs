@@ -150,7 +150,7 @@ export function renderSkyAndHorizon(env) {
   }
 
   layers.push(renderMediterraneanSea(rng, pal, env));
-  layers.push(renderSousseCoastline(env, pal));
+  layers.push(renderSousseCoastline(env));
 
   if (env.cloudDensity > 0.25) {
     layers.push(renderClouds(rng, env.cloudDensity, pal, 'FRONT'));
@@ -215,8 +215,13 @@ function renderShootingStars() {
 function renderPixelSun(solarPhase, pal) {
   let cx = 460;
   let cy = 115;
-  if (solarPhase === 'DAWN') { cx = 490; cy = 235; }
-  else if (solarPhase === 'GOLDEN_HOUR') { cx = 165; cy = 232; }
+  if (solarPhase === 'DAWN') {
+    cx = 490;
+    cy = 235;
+  } else if (solarPhase === 'GOLDEN_HOUR') {
+    cx = 165;
+    cy = 232;
+  }
 
   return `
     <g id="pixel-sun">
@@ -265,7 +270,9 @@ function renderClouds(rng, density, pal, depth) {
     clouds.push(`
       <g opacity="${op}" style="animation: ${anim} ${dur}s linear infinite -${Math.floor(rng() * dur)}s;">
         <rect x="${startX}" y="${y + Math.floor(h * 0.45)}" width="${w}" height="${Math.floor(h * 0.55)}" fill="${pal.cloudShadow}"/>
-); } return ${clouds.join('')}`;
+`);
+}
+return <g id="clouds-${depth.toLowerCase()}">${clouds.join('')}</g>;
 }
 function renderMediterraneanSea(rng, pal, env) {
 const waves = [];
@@ -294,16 +301,10 @@ reflections.push(
 }
 return <g id="mediterranean-sea"> <rect x="64" y="268" width="532" height="92" fill="url(#seaGrad)"/> <rect x="64" y="268" width="532" height="2" fill="${pal.horizon}" opacity="0.65"/> ${reflections.join('')} ${waves.join('')} </g>;
 }
-function renderSousseCoastline(env, pal) {
+function renderSousseCoastline(env) {
 const silhouette = env.isDay ? '#1e293b' : '#050811';
 const windowLight = env.isDay ? '#334155' : '#fde047';
 return `
-
-
-
-
-
-
 
 
 ${!env.isDay ? <polygon points="266,227 596,185 596,255" fill="url(#lighthouseBeam)" style="animation: beamSweep 7s ease-in-out infinite;"/> : ''}
