@@ -9,6 +9,15 @@ export const RADIO_STATIONS = [
   { freq: '96.2 FM', name: 'MIDNIGHT CODE BEATS', accent: '#a855f7' },
   { freq: '101.5 FM', name: 'CAFE JAZZ & RAIN', accent: '#facc15' }
 ];
+function el(tag, attrs = {}, children = '') {
+  const attrStr = Object.entries(attrs)
+    .filter(([, v]) => v !== undefined && v !== null && v !== false)
+    .map(([k, v]) => ' ' + k + '="' + v + '"')
+    .join('');
+  return children === '' || children === null
+    ? '\x3c' + tag + attrStr + '/\x3e'
+    : '\x3c' + tag + attrStr + '\x3e' + children + '\x3c/' + tag + '\x3e';
+}
 
 export function buildStudioDefs(env, state) {
   const isNight = !env.isDay;
