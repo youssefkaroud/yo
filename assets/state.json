@@ -5,8 +5,20 @@
   "lastInteraction": "SYSTEM_INIT",
   "lastVisitor": "YOUR_USERNAME",
   "notes": [
-    { "author": "system", "text": "WELCOME TO SOUSSE!", "color": "#fef08a" },
-    { "author": "dev", "text": "SHIPPING CODE...", "color": "#bae6fd" },
-    { "author": "guest", "text": "NICE STUDIO VIBES", "color": "#fbcfe8" }
+    {
+      "author": "system",
+      "text": "WELCOME TO SOUSSE!",
+      "color": "#fef08a"
+    },
+    {
+      "author": "dev",
+      "text": "SHIPPING CODE...",
+      "color": "#bae6fd"
+    },
+    {
+      "author": "guest",
+      "text": "NICE STUDIO VIBES",
+      "color": "#fbcfe8"
+    }
   ]
 }
