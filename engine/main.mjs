@@ -1,7 +1,6 @@
 /**
  * engine/main.mjs
  * Master Scene Compiler & Visitor Interaction State Machine
- * Combines live Sousse meteorology, GitHub GraphQL telemetry, and visitor commands into assets/world.svg.
  */
 
 import fs from 'node:fs';
@@ -24,12 +23,8 @@ import {
 
 const STATE_PATH = path.resolve('assets/state.json');
 const OUTPUT_SVG_PATH = path.resolve('assets/world.svg');
-
 const STICKY_COLORS = ['#fef08a', '#bae6fd', '#fbcfe8', '#bbf7d0', '#fed7aa', '#e9d5ff'];
 
-/**
- * Loads persistent studio state from assets/state.json
- */
 function loadWorldState() {
   try {
     const raw = fs.readFileSync(STATE_PATH, 'utf8');
@@ -40,7 +35,7 @@ function loadWorldState() {
       radioIndex: 0,
       catPets: 12,
       lastInteraction: 'SYSTEM_BOOT',
-      lastVisitor: 'BUILDER',
+      lastVisitor: 'youssefkaroud',
       notes: [
         { author: 'system', text: 'WELCOME TO SOUSSE!', color: '#fef08a' },
         { author: 'dev', text: 'SHIPPING CODE...', color: '#bae6fd' }
@@ -49,9 +44,6 @@ function loadWorldState() {
   }
 }
 
-/**
- * Mutates studio state when a visitor triggers a GitHub Issue command
- */
 function applyVisitorInteraction(state) {
   const eventName = process.env.EVENT_NAME || '';
   const issueTitle = (process.env.ISSUE_TITLE || '').trim();
@@ -61,20 +53,21 @@ function applyVisitorInteraction(state) {
     return state;
   }
 
-  const upper = issueTitle.toUpperCase();
+  const lower = issueTitle.toLowerCase();
   state.lastVisitor = visitor || 'guest';
 
-  if (upper.startsWith('TOGGLE_LAMP')) {
+  if (lower.startsWith('world:lamp') || lower.startsWith('toggle_lamp')) {
     state.lampOn = !state.lampOn;
     state.lastInteraction = 'TOGGLE_LAMP';
-  } else if (upper.startsWith('PET_CAT')) {
+  } else if (lower.startsWith('world:pet') || lower.startsWith('pet_cat')) {
     state.catPets = (Number(state.catPets) || 0) + 1;
     state.lastInteraction = 'PET_CAT';
-  } else if (upper.startsWith('SWITCH_RADIO')) {
+  } else if (lower.startsWith('world:radio') || lower.startsWith('switch_radio')) {
     state.radioIndex = ((Number(state.radioIndex) || 0) + 1) % RADIO_STATIONS.length;
     state.lastInteraction = 'SWITCH_RADIO';
-  } else if (upper.startsWith('PIN_NOTE:')) {
-    const message = issueTitle.slice(9).trim();
+  } else if (lower.startsWith('note:') || lower.startsWith('pin_note:')) {
+    const colonIdx = issueTitle.indexOf(':');
+    const message = issueTitle.slice(colonIdx + 1).trim();
     if (message.length > 0) {
       const color = STICKY_COLORS[Math.floor(Math.random() * STICKY_COLORS.length)];
       state.notes = Array.isArray(state.notes) ? state.notes : [];
@@ -93,9 +86,6 @@ function applyVisitorInteraction(state) {
   return state;
 }
 
-/**
- * Renders the Bottom HUD Status Bar beneath the Walnut Desk (y: 524..560)
- */
 function renderBottomHudBar(env, energy, state) {
   const station = RADIO_STATIONS[state.radioIndex % RADIO_STATIONS.length];
   const syncStamp = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
@@ -104,19 +94,13 @@ function renderBottomHudBar(env, energy, state) {
     <g id="bottom-status-bar">
       <rect x="0" y="524" width="1000" height="36" fill="#050811"/>
       <line x1="0" y1="524" x2="1000" y2="524" stroke="#1e293b" stroke-width="1.5"/>
-
-      <!-- Left: Studio Owner & Energy Status -->
       <circle cx="22" cy="542" r="4" fill="#10b981"/>
       <text x="34" y="546" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#f8fafc">
         @${energy.username.toUpperCase()} // ${energy.energyLevel}
       </text>
-
-      <!-- Center: Active Lo-Fi Station -->
       <text x="500" y="546" text-anchor="middle" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="${station.accent}">
         ♫ ${station.freq} [${station.name}] • LAMP: ${state.lampOn ? 'ON' : 'OFF'}
       </text>
-
-      <!-- Right: Last Sync Timestamp -->
       <text x="980" y="546" text-anchor="end" font-family="Courier New, monospace" font-size="10" fill="#64748b">
         SYNC: ${syncStamp}
       </text>
@@ -124,12 +108,9 @@ function renderBottomHudBar(env, energy, state) {
   `;
 }
 
-/**
- * Compiles the complete 1000x560 SVG diorama
- */
 async function compileWorld() {
   const token = process.env.GITHUB_TOKEN || '';
-  const username = process.env.GITHUB_REPOSITORY_OWNER || 'YOUR_USERNAME';
+  const username = process.env.GITHUB_REPOSITORY_OWNER || 'youssefkaroud';
 
   let state = loadWorldState();
   state = applyVisitorInteraction(state);
@@ -140,7 +121,7 @@ async function compileWorld() {
   ]);
 
   const svgDocument = `
-<svg width="1000" height="560" viewBox="0 0 1000 560" fill="none" xmlns="http://w3.org">
+<svg width="1000" height="560" viewBox="0 0 1000 560" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     ${buildSkyDefs(env)}
     ${buildStudioDefs(env, state)}
@@ -153,25 +134,12 @@ async function compileWorld() {
     ${buildCreatureStyles()}
   </style>
 
-  <!-- LAYER 1: Exterior Sousse Sky, Sea, Coastline & Weather Shaders -->
   ${renderSkyAndHorizon(env)}
-
-  <!-- LAYER 2: Studio Walls, Window Frame, Glass Reflections & Sill -->
-  ${renderStudioWalls(env, state)}
-
-  <!-- LAYER 3: Bookshelf Collectibles & Sousse Weather Plaque -->
+  ${renderStudioWalls(env)}
   ${renderWallDecorAndBookshelf(env, energy)}
-
-  <!-- LAYER 4: Visitor Sticky-Note Corkboard -->
   ${renderStickyNoteWall(state)}
-
-  <!-- LAYER 5: Developer Desk, Dual Monitors, Lamp, Coffee, Plant & Radio -->
   ${renderDeskAndEquipment(env, energy, state)}
-
-  <!-- LAYER 6: State-Machine Pixel Cat Companion -->
   ${renderPixelCat(energy, state)}
-
-  <!-- LAYER 7: Bottom Telemetry Status Bar -->
   ${renderBottomHudBar(env, energy, state)}
 </svg>
   `.trim();
