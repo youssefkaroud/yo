@@ -199,7 +199,8 @@ export function renderDeskAndEquipment(env, energy, state) {
       <circle cx="223" cy="258" r="3" fill="#eab308"/>
       <circle cx="233" cy="258" r="3" fill="#22c55e"/>
       <text x="246" y="261" font-family="Courier New, monospace" font-size="8.5" fill="#94a3b8">
-        main.${energy.topLanguage.toLowerCase().slice(0, 2)} — ${energy.username}
+        'main.${energy.topLanguage === 'TypeScript' ? 'ts' : energy.topLanguage === 'JavaScript' ? 'js' : energy.topLanguage.toLowerCase().slice(0, 3)}`
+
       </text>
 
       <rect x="214" y="276" width="54" height="5" rx="2" fill="#f43f5e"/>
