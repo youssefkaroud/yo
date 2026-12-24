@@ -55,71 +55,42 @@ export function buildSkyDefs(env) {
   const isStorm = env.hasLightning || env.rainIntensity > 0.6;
   const pal = isStorm ? SKY_PALETTES.STORM : (SKY_PALETTES[env.solarPhase] || SKY_PALETTES.NIGHT);
 
-  return `
-    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="${pal.top}"/>
-      <stop offset="55%" stop-color="${pal.mid}"/>
-      <stop offset="100%" stop-color="${pal.horizon}"/>
-    </linearGradient>
-    <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="${pal.seaTop}"/>
-      <stop offset="100%" stop-color="${pal.seaBot}"/>
-    </linearGradient>
-    <radialGradient id="celestialGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${pal.sunGlow}" stop-opacity="0.75"/>
-      <stop offset="45%" stop-color="${pal.sunGlow}" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="${pal.sunGlow}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="lighthouseBeam" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="windowViewport">
-      <rect x="64" y="48" width="532" height="312" rx="6"/>
-    </clipPath>
-  `;
+  return [
+    '<linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">',
+    `  <stop offset="0%" stop-color="${pal.top}"/>`,
+    `  <stop offset="55%" stop-color="${pal.mid}"/>`,
+    `  <stop offset="100%" stop-color="${pal.horizon}"/>`,
+    '</linearGradient>',
+    '<linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">',
+    `  <stop offset="0%" stop-color="${pal.seaTop}"/>`,
+    `  <stop offset="100%" stop-color="${pal.seaBot}"/>`,
+    '</linearGradient>',
+    '<radialGradient id="celestialGlow" cx="50%" cy="50%" r="50%">',
+    `  <stop offset="0%" stop-color="${pal.sunGlow}" stop-opacity="0.75"/>`,
+    `  <stop offset="45%" stop-color="${pal.sunGlow}" stop-opacity="0.22"/>`,
+    `  <stop offset="100%" stop-color="${pal.sunGlow}" stop-opacity="0"/>`,
+    '</radialGradient>',
+    '<linearGradient id="lighthouseBeam" x1="0%" y1="50%" x2="100%" y2="50%">',
+    '  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/>',
+    '  <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>',
+    '</linearGradient>',
+    '<clipPath id="windowViewport">',
+    '  <rect x="64" y="48" width="532" height="312" rx="6"/>',
+    '</clipPath>'
+  ].join('\n');
 }
 
 export function buildSkyStyles() {
-  return `
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.95; }
-      50% { opacity: 0.2; }
-    }
-    @keyframes shootStar {
-      0% { transform: translate(0, 0); opacity: 0; }
-      5% { opacity: 1; }
-      18% { transform: translate(-220px, 110px); opacity: 0; }
-      100% { transform: translate(-220px, 110px); opacity: 0; }
-    }
-    @keyframes driftSlow {
-      0% { transform: translateX(-140px); }
-      100% { transform: translateX(640px); }
-    }
-    @keyframes driftFast {
-      0% { transform: translateX(-180px); }
-      100% { transform: translateX(660px); }
-    }
-    @keyframes rainFall {
-      0% { transform: translate(0, -40px); opacity: 0; }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.75; }
-      100% { transform: translate(-45px, 340px); opacity: 0; }
-    }
-    @keyframes lightningFlash {
-      0%, 91%, 95%, 100% { opacity: 0; }
-      92%, 94% { opacity: 0.85; }
-      93% { opacity: 0.15; }
-    }
-    @keyframes waveShimmer {
-      0%, 100% { transform: translateX(0px); opacity: 0.7; }
-      50% { transform: translateX(8px); opacity: 0.25; }
-    }
-    @keyframes beamSweep {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 0.12; }
-    }
-  `;
+  return [
+    '@keyframes twinkle { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.2; } }',
+    '@keyframes shootStar { 0% { transform: translate(0, 0); opacity: 0; } 5% { opacity: 1; } 18% { transform: translate(-220px, 110px); opacity: 0; } 100% { transform: translate(-220px, 110px); opacity: 0; } }',
+    '@keyframes driftSlow { 0% { transform: translateX(-140px); } 100% { transform: translateX(640px); } }',
+    '@keyframes driftFast { 0% { transform: translateX(-180px); } 100% { transform: translateX(660px); } }',
+    '@keyframes rainFall { 0% { transform: translate(0, -40px); opacity: 0; } 15% { opacity: 0.75; } 85% { opacity: 0.75; } 100% { transform: translate(-45px, 340px); opacity: 0; } }',
+    '@keyframes lightningFlash { 0%, 91%, 95%, 100% { opacity: 0; } 92%, 94% { opacity: 0.85; } 93% { opacity: 0.15; } }',
+    '@keyframes waveShimmer { 0%, 100% { transform: translateX(0px); opacity: 0.7; } 50% { transform: translateX(8px); opacity: 0.25; } }',
+    '@keyframes beamSweep { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.12; } }'
+  ].join('\n');
 }
 
 export function renderSkyAndHorizon(env) {
@@ -128,7 +99,7 @@ export function renderSkyAndHorizon(env) {
   const rng = createSeededRandom(20261224 + env.weatherCode * 17);
   const layers = [];
 
-  layers.push(`<rect x="64" y="48" width="532" height="225" fill="url(#skyGrad)"/>`);
+  layers.push('<rect x="64" y="48" width="532" height="225" fill="url(#skyGrad)"/>');
 
   if (pal.starOpacity > 0) {
     layers.push(renderStarfield(rng, pal.starOpacity));
@@ -184,7 +155,7 @@ function renderStarfield(rng, opacityMultiplier) {
         `<g opacity="${baseOp}" style="animation: twinkle ${dur}s infinite ${delay}s;">` +
         `<rect x="${x}" y="${y - 2}" width="2" height="6" fill="${color}"/>` +
         `<rect x="${x - 2}" y="${y}" width="6" height="2" fill="${color}"/>` +
-        `</g>`
+        '</g>'
       );
     } else {
       stars.push(
@@ -197,19 +168,19 @@ function renderStarfield(rng, opacityMultiplier) {
 }
 
 function renderShootingStars() {
-  return `
-    <g id="shooting-stars">
-      <g style="animation: shootStar 11s infinite 2s;">
-        <rect x="520" y="75" width="4" height="4" fill="#ffffff"/>
-        <rect x="524" y="73" width="6" height="2" fill="#bae6fd" opacity="0.8"/>
-        <rect x="530" y="70" width="8" height="2" fill="#38bdf8" opacity="0.4"/>
-      </g>
-      <g style="animation: shootStar 17s infinite 9s;">
-        <rect x="410" y="64" width="4" height="4" fill="#fef08a"/>
-        <rect x="414" y="62" width="8" height="2" fill="#fde047" opacity="0.6"/>
-      </g>
-    </g>
-  `;
+  return [
+    '<g id="shooting-stars">',
+    '  <g style="animation: shootStar 11s infinite 2s;">',
+    '    <rect x="520" y="75" width="4" height="4" fill="#ffffff"/>',
+    '    <rect x="524" y="73" width="6" height="2" fill="#bae6fd" opacity="0.8"/>',
+    '    <rect x="530" y="70" width="8" height="2" fill="#38bdf8" opacity="0.4"/>',
+    '  </g>',
+    '  <g style="animation: shootStar 17s infinite 9s;">',
+    '    <rect x="410" y="64" width="4" height="4" fill="#fef08a"/>',
+    '    <rect x="414" y="62" width="8" height="2" fill="#fde047" opacity="0.6"/>',
+    '  </g>',
+    '</g>'
+  ].join('\n');
 }
 
 function renderPixelSun(solarPhase, pal) {
@@ -223,15 +194,15 @@ function renderPixelSun(solarPhase, pal) {
     cy = 232;
   }
 
-  return `
-    <g id="pixel-sun">
-      <circle cx="${cx}" cy="${cy}" r="72" fill="url(#celestialGlow)"/>
-      <rect x="${cx - 14}" y="${cy - 22}" width="28" height="44" fill="${pal.sunColor}"/>
-      <rect x="${cx - 22}" y="${cy - 14}" width="44" height="28" fill="${pal.sunColor}"/>
-      <rect x="${cx - 18}" y="${cy - 18}" width="36" height="36" fill="${pal.sunColor}"/>
-      <rect x="${cx - 12}" y="${cy - 12}" width="24" height="24" fill="#ffffff" opacity="0.55"/>
-    </g>
-  `;
+  return [
+    '<g id="pixel-sun">',
+    `  <circle cx="${cx}" cy="${cy}" r="72" fill="url(#celestialGlow)"/>`,
+    `  <rect x="${cx - 14}" y="${cy - 22}" width="28" height="44" fill="${pal.sunColor}"/>`,
+    `  <rect x="${cx - 22}" y="${cy - 14}" width="44" height="28" fill="${pal.sunColor}"/>`,
+    `  <rect x="${cx - 18}" y="${cy - 18}" width="36" height="36" fill="${pal.sunColor}"/>`,
+    `  <rect x="${cx - 12}" y="${cy - 12}" width="24" height="24" fill="#ffffff" opacity="0.55"/>`,
+    '</g>'
+  ].join('\n');
 }
 
 function renderPixelMoon(moonPhase, pal) {
@@ -240,18 +211,20 @@ function renderPixelMoon(moonPhase, pal) {
   const illum = 1 - Math.abs(moonPhase - 0.5) * 2;
   const shadowShift = Math.round((moonPhase < 0.5 ? -1 : 1) * illum * 34);
 
-  return `
-    <g id="pixel-moon">
-      <circle cx="${cx}" cy="${cy}" r="58" fill="url(#celestialGlow)"/>
-      <rect x="${cx - 12}" y="${cy - 20}" width="24" height="40" fill="#f8fafc"/>
-      <rect x="${cx - 20}" y="${cy - 12}" width="40" height="24" fill="#f8fafc"/>
-      <rect x="${cx - 16}" y="${cy - 16}" width="32" height="32" fill="#f8fafc"/>
-      <rect x="${cx - 8}" y="${cy - 8}" width="6" height="6" fill="#cbd5e1"/>
-      <rect x="${cx + 4}" y="${cy + 2}" width="8" height="6" fill="#cbd5e1"/>
-      <rect x="${cx - 4}" y="${cy + 8}" width="4" height="4" fill="#94a3b8"/>
-      ${illum < 0.92 ? `<rect x="${cx - 22 + shadowShift}" y="${cy - 22}" width="44" height="44" fill="${pal.top}" opacity="0.92"/>` : ''}
-    </g>
-  `;
+  return [
+    '<g id="pixel-moon">',
+    `  <circle cx="${cx}" cy="${cy}" r="58" fill="url(#celestialGlow)"/>`,
+    `  <rect x="${cx - 12}" y="${cy - 20}" width="24" height="40" fill="#f8fafc"/>`,
+    `  <rect x="${cx - 20}" y="${cy - 12}" width="40" height="24" fill="#f8fafc"/>`,
+    `  <rect x="${cx - 16}" y="${cy - 16}" width="32" height="32" fill="#f8fafc"/>`,
+    `  <rect x="${cx - 8}" y="${cy - 8}" width="6" height="6" fill="#cbd5e1"/>`,
+    `  <rect x="${cx + 4}" y="${cy + 2}" width="8" height="6" fill="#cbd5e1"/>`,
+    `  <rect x="${cx - 4}" y="${cy + 8}" width="4" height="4" fill="#94a3b8"/>`,
+    illum < 0.92
+      ? `  <rect x="${cx - 22 + shadowShift}" y="${cy - 22}" width="44" height="44" fill="${pal.top}" opacity="0.92"/>`
+      : '',
+    '</g>'
+  ].join('\n');
 }
 
 function renderClouds(rng, density, pal, depth) {
@@ -267,12 +240,16 @@ function renderClouds(rng, density, pal, depth) {
     const anim = depth === 'FRONT' ? 'driftFast' : 'driftSlow';
     const op = depth === 'FRONT' ? '0.92' : '0.62';
 
-    clouds.push(`
-      <g opacity="${op}" style="animation: ${anim} ${dur}s linear infinite -${Math.floor(rng() * dur)}s;">
-        <rect x="${startX}" y="${y + Math.floor(h * 0.45)}" width="${w}" height="${Math.floor(h * 0.55)}" fill="${pal.cloudShadow}"/>
-`);
+    clouds.push(
+      `<g opacity="${op}" style="animation: ${anim} ${dur}s linear infinite -${Math.floor(rng() * dur)}s;">` +
+<rect x="${startX}" y="${y + Math.floor(h * 0.45)}" width="${w}" height="${Math.floor(h * 0.55)}" fill="${pal.cloudShadow}"/> +
+<rect x="${startX + 6}" y="${y + Math.floor(h * 0.2)}" width="${w - 12}" height="${Math.floor(h * 0.65)}" fill="${pal.cloudMain}"/> +
+<rect x="${startX + Math.floor(w * 0.18)}" y="${y}" width="${Math.floor(w * 0.34)}" height="${Math.floor(h * 0.45)}" fill="${pal.cloudMain}"/> +
+<rect x="${startX + Math.floor(w * 0.48)}" y="${y + 3}" width="${Math.floor(w * 0.28)}" height="${Math.floor(h * 0.4)}" fill="${pal.cloudMain}"/> +
+''
+);
 }
-return <g id="clouds-${depth.toLowerCase()}">${clouds.join('')}</g>;
+return <g id="clouds-${depth.toLowerCase()}">${clouds.join('\n')}</g>;
 }
 function renderMediterraneanSea(rng, pal, env) {
 const waves = [];
@@ -299,16 +276,49 @@ reflections.push(
 <rect x="${rx}" y="${ry}" width="${rw}" height="3" fill="${refColor}" opacity="${(0.55 - row * 0.035).toFixed(2)}"/>
 );
 }
-return <g id="mediterranean-sea"> <rect x="64" y="268" width="532" height="92" fill="url(#seaGrad)"/> <rect x="64" y="268" width="532" height="2" fill="${pal.horizon}" opacity="0.65"/> ${reflections.join('')} ${waves.join('')} </g>;
+return [
+'',
+'  ',
+  <rect x="64" y="268" width="532" height="2" fill="${pal.horizon}" opacity="0.65"/>,
+reflections.join('\n'),
+waves.join('\n'),
+''
+].join('\n');
 }
 function renderSousseCoastline(env) {
 const silhouette = env.isDay ? '#1e293b' : '#050811';
 const windowLight = env.isDay ? '#334155' : '#fde047';
-return `
-
-
-${!env.isDay ? <polygon points="266,227 596,185 596,255" fill="url(#lighthouseBeam)" style="animation: beamSweep 7s ease-in-out infinite;"/> : ''}
-`;
+return [
+'',
+  <rect x="64" y="262" width="210" height="8" fill="${silhouette}"/>,
+  <rect x="274" y="265" width="45" height="5" fill="${silhouette}"/>,
+'  ',
+'  ',
+'  ',
+'  ',
+'  ',
+'  ',
+!env.isDay
+? '  '
+: '',
+  <rect x="64" y="246" width="68" height="16" fill="${silhouette}"/>,
+  <rect x="68" y="242" width="8" height="4" fill="${silhouette}"/>,
+  <rect x="84" y="242" width="8" height="4" fill="${silhouette}"/>,
+  <rect x="100" y="242" width="8" height="4" fill="${silhouette}"/>,
+  <rect x="116" y="242" width="8" height="4" fill="${silhouette}"/>,
+  <rect x="136" y="224" width="22" height="24" fill="${silhouette}"/>,
+  <rect x="141" y="214" width="12" height="10" fill="${silhouette}"/>,
+  <rect x="78" y="253" width="3" height="3" fill="${windowLight}"/>,
+  <rect x="96" y="255" width="3" height="3" fill="${windowLight}"/>,
+  <rect x="122" y="252" width="3" height="3" fill="${windowLight}"/>,
+  <rect x="145" y="232" width="4" height="4" fill="${windowLight}"/>,
+  <rect x="184" y="232" width="4" height="16" fill="${silhouette}"/>,
+  <rect x="174" y="228" width="24" height="3" fill="${silhouette}"/>,
+  <rect x="176" y="225" width="20" height="3" fill="${silhouette}"/>,
+  <rect x="172" y="231" width="6" height="3" fill="${silhouette}"/>,
+  <rect x="194" y="231" width="6" height="3" fill="${silhouette}"/>,
+''
+].join('\n');
 }
 function renderRainParticles(rng, intensity) {
 const dropCount = Math.floor(35 + intensity * 85);
@@ -326,5 +336,10 @@ style="animation: rainFall ${dur}s linear infinite ${delay}s;"/>
 return <g id="rain-layer" opacity="0.75">${drops.join('')}</g>;
 }
 function renderLightningBolts() {
-return <g id="lightning-layer" style="animation: lightningFlash 8s infinite;"> <rect x="64" y="48" width="532" height="225" fill="#e0f2fe" opacity="0.35"/> <polyline points="420,48 402,105 424,112 392,185 412,190 385,255" fill="none" stroke="#ffffff" stroke-width="3"/> </g>;
+return [
+'',
+'  ',
+'  ',
+''
+].join('\n');
 }
