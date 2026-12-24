@@ -1,7 +1,6 @@
 /**
  * engine/studio.mjs
  * Detailed Pixel-Art Developer Studio Interior, Lighting Shaders & Interactive Hardware
- * Renders the indoor room framing the panoramic Sousse window (Canvas: 1000 x 560).
  */
 
 export const RADIO_STATIONS = [
@@ -11,45 +10,32 @@ export const RADIO_STATIONS = [
   { freq: '101.5 FM', name: 'CAFE JAZZ & RAIN', accent: '#facc15' }
 ];
 
-/**
- * Builds SVG <defs> for indoor ambient lighting, monitor glow, lamp cone, and wood textures
- */
 export function buildStudioDefs(env, state) {
   const isNight = !env.isDay;
   const lampOn = Boolean(state.lampOn);
-
   const wallTop = isNight ? (lampOn ? '#1e1b2e' : '#0b0e17') : '#334155';
   const wallBot = isNight ? (lampOn ? '#13111c' : '#06080f') : '#1e293b';
 
   return `
-    <!-- Studio Wall Gradient (Reacts to Time of Day & Lamp State) -->
     <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${wallTop}"/>
       <stop offset="100%" stop-color="${wallBot}"/>
     </linearGradient>
-
-    <!-- Warm Desk Lamp Light Cone -->
     <radialGradient id="lampCone" cx="50%" cy="15%" r="75%">
       <stop offset="0%" stop-color="#fde047" stop-opacity="${lampOn ? '0.42' : '0'}"/>
       <stop offset="55%" stop-color="#f59e0b" stop-opacity="${lampOn ? '0.14' : '0'}"/>
       <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Monitor Screen Ambient Glow -->
     <radialGradient id="monitorGlow" cx="50%" cy="50%" r="55%">
       <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
       <stop offset="70%" stop-color="#6366f1" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
-
-    <!-- Rich Walnut Desk Surface Gradient -->
     <linearGradient id="deskTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#451a03"/>
       <stop offset="40%" stop-color="#290f02"/>
       <stop offset="100%" stop-color="#170801"/>
     </linearGradient>
-
-    <!-- Window Glass Diagonal Reflection -->
     <linearGradient id="glassReflection" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
       <stop offset="40%" stop-color="#ffffff" stop-opacity="0.02"/>
@@ -58,16 +44,13 @@ export function buildStudioDefs(env, state) {
   `;
 }
 
-/**
- * Builds CSS keyframe animations for indoor elements (steam, plant sway, equalizer, cursor, LEDs)
- */
 export function buildStudioStyles() {
   return `
     @keyframes steamRise {
-      0% { transform: translateY(0px) scaleX(1); opacity: 0; }
+      0% { transform: translateY(0px); opacity: 0; }
       25% { opacity: 0.65; }
-      70% { transform: translateY(-22px) scaleX(1.3); opacity: 0.35; }
-      100% { transform: translateY(-36px) scaleX(0.8); opacity: 0; }
+      70% { transform: translateY(-22px); opacity: 0.35; }
+      100% { transform: translateY(-36px); opacity: 0; }
     }
     @keyframes leafSway {
       0%, 100% { transform: rotate(0deg); }
@@ -77,67 +60,42 @@ export function buildStudioStyles() {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
-    @keyframes eqBar1 {
-      0%, 100% { height: 6px; y: 398px; }
-      50% { height: 18px; y: 386px; }
-    }
-    @keyframes eqBar2 {
-      0%, 100% { height: 16px; y: 388px; }
-      40% { height: 5px; y: 399px; }
-      80% { height: 19px; y: 385px; }
-    }
-    @keyframes eqBar3 {
-      0%, 100% { height: 9px; y: 395px; }
-      60% { height: 20px; y: 384px; }
+    @keyframes eqPulse {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.35; }
     }
     @keyframes rgbCycle {
       0%, 100% { fill: #38bdf8; }
       33% { fill: #f43f5e; }
       66% { fill: #a855f7; }
     }
-    @keyframes codeScroll {
-      0%, 100% { opacity: 0.95; }
-      50% { opacity: 0.65; }
-    }
   `;
 }
 
-/**
- * Renders the studio wall structure around the window cutout (Window is x:64..596, y:48..360)
- */
-export function renderStudioWalls(env, state) {
+export function renderStudioWalls(env) {
   const trimColor = env.isDay ? '#475569' : '#1e293b';
   const trimHighlight = env.isDay ? '#64748b' : '#334155';
 
   return `
     <g id="studio-architecture">
-      <!-- Top Wall Header (above window) -->
       <rect x="0" y="0" width="1000" height="48" fill="url(#wallGrad)"/>
-      <!-- Left Wall Pillar -->
       <rect x="0" y="48" width="64" height="362" fill="url(#wallGrad)"/>
-      <!-- Right Wall Pillar (houses sticky-note corkboard & bookshelves) -->
       <rect x="596" y="48" width="404" height="362" fill="url(#wallGrad)"/>
-      <!-- Below Window Wall Strip -->
       <rect x="64" y="360" width="532" height="50" fill="url(#wallGrad)"/>
 
-      <!-- Subtle Architectural Wall Paneling Lines -->
       <line x1="635" y1="0" x2="635" y2="410" stroke="#0f172a" stroke-width="2"/>
       <line x1="637" y1="0" x2="637" y2="410" stroke="${trimHighlight}" stroke-width="1" opacity="0.35"/>
 
-      <!-- Panoramic Window Outer Frame -->
       <rect x="56" y="40" width="548" height="328" rx="8" fill="none" stroke="${trimColor}" stroke-width="10"/>
       <rect x="62" y="46" width="536" height="316" rx="6" fill="none" stroke="${trimHighlight}" stroke-width="2"/>
 
-      <!-- Window Mullions (Divides window into 3 architectural panes) -->
       <rect x="238" y="48" width="6" height="312" fill="${trimColor}"/>
       <rect x="418" y="48" width="6" height="312" fill="${trimColor}"/>
       <rect x="64" y="212" width="532" height="5" fill="${trimColor}"/>
 
-      <!-- Glass Glare & Reflection Overlay -->
-      <polygon points="64,48 210,48 120,360 64,360" fill="url(#glassReflection)" pointer-events="none"/>
-      <polygon points="430,48 520,48 440,360 390,360" fill="url(#glassReflection)" pointer-events="none"/>
+      <polygon points="64,48 210,48 120,360 64,360" fill="url(#glassReflection)"/>
+      <polygon points="430,48 520,48 440,360 390,360" fill="url(#glassReflection)"/>
 
-      <!-- Deep Wooden Window Sill -->
       <rect x="48" y="362" width="564" height="12" rx="3" fill="#451a03"/>
       <rect x="48" y="362" width="564" height="3" fill="#78350f"/>
       <rect x="52" y="374" width="556" height="6" fill="#1c0a00"/>
@@ -145,21 +103,14 @@ export function renderStudioWalls(env, state) {
   `;
 }
 
-/**
- * Renders the Right Wall Bookshelf, Tech Easter Eggs, and Live Sousse Weather Plaque
- */
 export function renderWallDecorAndBookshelf(env, energy) {
   return `
     <g id="wall-decor">
-      <!-- Top Floating Bookshelf (Right Wall: x=660..965) -->
       <rect x="660" y="136" width="305" height="10" rx="2" fill="#451a03"/>
       <rect x="660" y="136" width="305" height="3" fill="#78350f"/>
-      <!-- Shelf Brackets -->
       <rect x="680" y="146" width="8" height="16" fill="#1e293b"/>
       <rect x="935" y="146" width="8" height="16" fill="#1e293b"/>
 
-      <!-- Pixel Books & Collectibles on Shelf -->
-      <!-- Book Stack -->
       <rect x="674" y="96" width="12" height="40" rx="1" fill="#dc2626"/>
       <rect x="676" y="102" width="8" height="3" fill="#fef08a"/>
       <rect x="688" y="102" width="14" height="34" rx="1" fill="#2563eb"/>
@@ -167,13 +118,11 @@ export function renderWallDecorAndBookshelf(env, energy) {
       <rect x="704" y="92" width="11" height="44" rx="1" fill="#059669"/>
       <rect x="717" y="104" width="13" height="32" rx="1" fill="#7c3aed"/>
 
-      <!-- Leaning Manga / Design Tome -->
       <g transform="rotate(-12 742 120)">
         <rect x="736" y="98" width="12" height="38" rx="1" fill="#f59e0b"/>
         <rect x="738" y="104" width="8" height="4" fill="#0f172a"/>
       </g>
 
-      <!-- Mini Pixel Trophy (Reflects GitHub Stars) -->
       <g id="star-trophy">
         <rect x="780" y="128" width="24" height="8" fill="#334155"/>
         <rect x="789" y="118" width="6" height="10" fill="#eab308"/>
@@ -183,25 +132,21 @@ export function renderWallDecorAndBookshelf(env, energy) {
         <text x="792" y="113" text-anchor="middle" font-family="monospace" font-size="8" font-weight="bold" fill="#422006">★</text>
       </g>
 
-      <!-- Tiny Succulent Terrarium -->
       <rect x="832" y="118" width="22" height="18" rx="3" fill="#bae6fd" opacity="0.45"/>
       <rect x="832" y="130" width="22" height="6" fill="#78350f"/>
       <circle cx="843" cy="124" r="6" fill="#22c55e"/>
       <circle cx="840" cy="121" r="4" fill="#4ade80"/>
 
-      <!-- Retro Mini Arcade / Rubber Duck Easter Egg -->
       <rect x="882" y="114" width="26" height="22" rx="2" fill="#1e293b"/>
       <rect x="886" y="118" width="18" height="11" fill="#0f172a"/>
       <rect x="890" y="121" width="4" height="4" fill="#38bdf8"/>
       <rect x="897" y="123" width="3" height="3" fill="#f43f5e"/>
 
-      <!-- Pixel Rubber Duck -->
       <rect x="926" y="124" width="16" height="12" rx="3" fill="#facc15"/>
       <rect x="932" y="116" width="10" height="10" rx="3" fill="#facc15"/>
       <rect x="941" y="120" width="5" height="3" fill="#f97316"/>
       <rect x="937" y="118" width="2" height="2" fill="#0f172a"/>
 
-      <!-- Live Sousse Meteorological & System Plaque (Top Header Bar: x=660..965, y=22..76) -->
       <rect x="660" y="20" width="305" height="58" rx="8" fill="#090d16" stroke="#1e293b" stroke-width="1.5"/>
       <circle cx="678" cy="38" r="4" fill="#10b981"/>
       <text x="690" y="42" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#f8fafc">
@@ -217,23 +162,53 @@ export function renderWallDecorAndBookshelf(env, energy) {
   `;
 }
 
-/**
- * Renders the Full Developer Desk, Dual Monitors, Keyboard, Coffee Mug, Plant, Lamp & Radio
- */
 export function renderDeskAndEquipment(env, energy, state) {
   const lampOn = Boolean(state.lampOn);
   const station = RADIO_STATIONS[state.radioIndex % RADIO_STATIONS.length];
 
   return `
     <g id="studio-desk-setup">
-      <!-- Ambient Screen & Lamp Light Pools -->
-${lampOn ? <ellipse cx="145" cy="340" rx="185" ry="145" fill="url(#lampCone)"/> : ''}
+      <ellipse cx="340" cy="320" rx="220" ry="120" fill="url(#monitorGlow)"/>
+      ${lampOn ? `<ellipse cx="145" cy="340" rx="185" ry="145" fill="url(#lampCone)"/>` : ''}
+
+      <!-- Walnut Desk -->
+      <rect x="0" y="406" width="1000" height="16" fill="#78350f"/>
+      <rect x="0" y="406" width="1000" height="3" fill="#b45309"/>
+      <rect x="0" y="422" width="1000" height="102" fill="url(#deskTopGrad)"/>
+
+      <!-- Desk Lamp (Left) -->
+      <rect x="92" y="396" width="44" height="10" rx="3" fill="#334155"/>
+      <rect x="110" y="330" width="6" height="66" fill="#475569"/>
+      <polygon points="90,330 136,330 152,302 106,302" fill="${lampOn ? '#facc15' : '#475569'}"/>
+      ${lampOn ? `<ellipse cx="122" cy="332" rx="18" ry="6" fill="#fef08a"/>` : ''}
+
+      <!-- Primary Ultrawide IDE Monitor -->
+      <rect x="295" y="388" width="60" height="18" fill="#1e293b"/>
+      <rect x="275" y="402" width="100" height="6" rx="2" fill="#334155"/>
+      <rect x="195" y="242" width="260" height="150" rx="8" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+      <rect x="203" y="250" width="244" height="130" rx="4" fill="#050811"/>
+
+      <!-- IDE Top Bar -->
+      <rect x="203" y="250" width="244" height="16" fill="#0f172a"/>
+      <circle cx="213" cy="258" r="3" fill="#ef4444"/>
+      <circle cx="223" cy="258" r="3" fill="#eab308"/>
+      <circle cx="233" cy="258" r="3" fill="#22c55e"/>
+      <text x="246" y="261" font-family="Courier New, monospace" font-size="8.5" fill="#94a3b8">
+        main.${energy.topLanguage.toLowerCase().slice(0, 2)} — ${energy.username}
+      </text>
+
+      <!-- Syntax-Highlighted Code Lines -->
+      <rect x="214" y="276" width="54" height="5" rx="2" fill="#f43f5e"/>
+      <rect x="274" y="276" width="82" height="5" rx="2" fill="#38bdf8"/>
+      <rect x="226" y="288" width="96" height="5" rx="2" fill="#a855f7"/>
+      <rect x="328" y="288" width="44" height="5" rx="2" fill="#facc15"/>
+      <rect x="226" y="300" width="68" height="5" rx="2" fill="#10b981"/>
+      <rect x="300" y="300" width="110" height="5" rx="2" fill="#64748b"/>
+      <rect x="238" y="312" width="88" height="5" rx="2" fill="#38bdf8"/>
+      <rect x="238" y="324" width="124" height="5" rx="2" fill="#f43f5e"/>
 ${renderMiniMonitorGrid()}
 `;
 }
-/**
-• Helper: Renders a tiny 7x5 matrix of contribution squares inside the secondary vertical monitor
-*/
 function renderMiniMonitorGrid() {
 const colors = ['#0f172a', '#064e3b', '#059669', '#10b981', '#34d399'];
 const rects = [];
@@ -247,9 +222,3 @@ rects.push(<rect x="${x}" y="${y}" width="8" height="8" rx="1.5" fill="${colors[
 }
 return <g id="mini-contrib-grid">${rects.join('')}</g>;
 }
-
----
-
-<FollowUp>
-Ready for **Part 4 (Final Modules: `engine/creatures.mjs` + `engine/main.mjs` — ~700 lines containing the state-machine pixel cat with animations, the interactive sticky-note corkboard wall, visitor interaction parser, and master SVG scene compiler)**? Say **"next"** or **"finish"** and I'll send the final piece.
-</FollowUp>
