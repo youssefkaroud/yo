@@ -250,24 +250,26 @@ export function renderDeskAndEquipment(env, energy, state) {
       <path d="M173,412 Q169,402 175,392" stroke="#e2e8f0" stroke-width="2" fill="none" stroke-linecap="round" style="animation: steamRise 3.2s infinite ease-out;"/>
       <path d="M183,414 Q187,403 181,393" stroke="#e2e8f0" stroke-width="2" fill="none" stroke-linecap="round" style="animation: steamRise 3.2s infinite ease-out 1.4s;"/>
 
-      <rect x="596" y="352" width="118" height="54" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
-      <circle cx="618" cy="382" r="16" fill="#090d16" stroke="#334155" stroke-width="2"/>
-      <circle cx="618" cy="382" r="6" fill="#334155"/>
-      <rect x="642" y="360" width="64" height="22" rx="2" fill="#050811"/>
-      <text x="646" y="370" font-family="Courier New, monospace" font-size="7" font-weight="bold" fill="${station.accent}">
+      <!-- Lo-Fi Radio Stereo Deck (Shifted right to x: 685 so Cat has breathing room) -->
+      <rect x="685" y="352" width="118" height="54" rx="5" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+      <circle cx="707" cy="382" r="16" fill="#090d16" stroke="#334155" stroke-width="2"/>
+      <circle cx="707" cy="382" r="6" fill="#334155"/>
+      <rect x="731" y="360" width="64" height="22" rx="2" fill="#050811"/>
+      <text x="735" y="370" font-family="Courier New, monospace" font-size="7" font-weight="bold" fill="${station.accent}">
         ${station.freq}
       </text>
-      <text x="646" y="379" font-family="Courier New, monospace" font-size="5.8" fill="#cbd5e1">
+      <text x="735" y="379" font-family="Courier New, monospace" font-size="5.8" fill="#cbd5e1">
         ${station.name.slice(0, 14)}
       </text>
-      <rect x="648" y="388" width="4" height="12" fill="${station.accent}" style="animation: eqPulse 0.7s infinite;"/>
-      <rect x="655" y="385" width="4" height="15" fill="${station.accent}" style="animation: eqPulse 0.55s infinite;"/>
-      <rect x="662" y="390" width="4" height="10" fill="${station.accent}" style="animation: eqPulse 0.8s infinite;"/>
-      <rect x="669" y="386" width="4" height="14" fill="${station.accent}" style="animation: eqPulse 0.65s infinite 0.2s;"/>
-      <rect x="676" y="389" width="4" height="11" fill="${station.accent}" style="animation: eqPulse 0.75s infinite 0.1s;"/>
-      <rect x="683" y="385" width="4" height="15" fill="${station.accent}" style="animation: eqPulse 0.6s infinite 0.3s;"/>
-      <line x1="704" y1="352" x2="728" y2="314" stroke="#94a3b8" stroke-width="2"/>
-      <circle cx="728" cy="314" r="2.5" fill="${station.accent}"/>
+      <rect x="737" y="388" width="4" height="12" fill="${station.accent}" style="animation: eqPulse 0.7s infinite;"/>
+      <rect x="744" y="385" width="4" height="15" fill="${station.accent}" style="animation: eqPulse 0.55s infinite;"/>
+      <rect x="751" y="390" width="4" height="10" fill="${station.accent}" style="animation: eqPulse 0.8s infinite;"/>
+      <rect x="758" y="386" width="4" height="14" fill="${station.accent}" style="animation: eqPulse 0.65s infinite 0.2s;"/>
+      <rect x="765" y="389" width="4" height="11" fill="${station.accent}" style="animation: eqPulse 0.75s infinite 0.1s;"/>
+      <rect x="772" y="385" width="4" height="15" fill="${station.accent}" style="animation: eqPulse 0.6s infinite 0.3s;"/>
+      <line x1="793" y1="352" x2="817" y2="314" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="817" cy="314" r="2.5" fill="${station.accent}"/>
+
     </g>
   `;
 }
