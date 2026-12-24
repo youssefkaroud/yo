@@ -56,9 +56,19 @@ export function renderStickyNoteWall(state) {
     const slot = slots[idx % slots.length];
     const bg = note.color || '#fef08a';
     const author = escapeXml(String(note.author || 'guest').slice(0, 11));
-    const rawText = String(note.text || 'HELLO!').toUpperCase().slice(0, 28);
-    const line1 = escapeXml(rawText.slice(0, 14));
-    const line2 = escapeXml(rawText.slice(14, 28));
+        const words = String(note.text || 'HELLO!').toUpperCase().slice(0, 28).split(' ');
+    let l1 = '';
+    let l2 = '';
+    for (const w of words) {
+      if ((l1 + ' ' + w).trim().length <= 13 && l2 === '') {
+        l1 = (l1 + ' ' + w).trim();
+      } else {
+        l2 = (l2 + ' ' + w).trim();
+      }
+    }
+    const line1 = escapeXml(l1.slice(0, 13));
+    const line2 = escapeXml(l2.slice(0, 13));
+
 
     return `
       <g transform="translate(${slot.x}, ${slot.y}) rotate(${slot.rot})">
