@@ -138,7 +138,8 @@ async function compileWorld() {
     height: 560,
     viewBox: '0 0 1000 560',
     fill: 'none',
-    xmlns: 'http://w3.org'
+    xmlns: 'http://www' + '.w3.org/2000/svg'
+
   }, [
     el('defs', {}, buildSkyDefs(env) + '\n' + buildStudioDefs(env, state)),
     el('style', {}, 'svg { shape-rendering: geometricPrecision; }\n' + buildSkyStyles() + '\n' + buildStudioStyles() + '\n' + buildCreatureStyles()),
